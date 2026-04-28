@@ -1,0 +1,153 @@
+:root {
+    --bg: #0f1724;
+    --card: #0b1220;
+    --muted: #94a3b8;
+    --accent: #7c3aed;
+    --success: #16a34a;
+    --danger: #ef4444;
+    --glass: rgba(255, 255, 255, 0.03);
+    --radius: 12px;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: linear-gradient(180deg, #071026 0%, #0b1220 100%);
+    color: #e6eef8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+}
+
+.app {
+    width: 100%;
+    max-width: 720px;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px
+}
+
+.subtitle {
+    margin: 6px 0 18px;
+    color: var(--muted);
+    font-size: 14px
+}
+
+.composer {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px
+}
+
+.composer input {
+    flex: 1;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: var(--glass);
+    color: inherit;
+    outline: none;
+}
+
+.composer input:focus {
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+    border-color: var(--accent)
+}
+
+.composer button {
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: white;
+    border: 0;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.tasks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+
+.tasks .empty {
+    color: var(--muted);
+    padding: 18px;
+    text-align: center;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+    border-radius: 10px
+}
+
+.task-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    flex: 1
+}
+
+.task input[type="checkbox"] {
+    width: 18px;
+    height: 18px
+}
+
+.task span {
+    font-size: 15px
+}
+
+.task.done span {
+    opacity: 0.65;
+    text-decoration: line-through;
+    color: var(--muted)
+}
+
+.delete {
+    background: transparent;
+    border: 0;
+    color: var(--danger);
+    font-size: 16px;
+    cursor: pointer
+}
+
+.footer {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center
+}
+
+@media (max-width:520px) {
+    .app {
+        padding: 18px
+    }
+
+    header h1 {
+        font-size: 20px
+    }
+}
